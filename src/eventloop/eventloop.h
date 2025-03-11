@@ -33,10 +33,11 @@ public:
     void modInEpoller(Channel* channel); 
     void removeChannelFromEpoller(Channel* channel); 
 
-    std::weak_ptr<Timer> runAt(const Timestamp& time, const TimerCallback& cb);
-    std::weak_ptr<Timer> runAfter(const Duration& delay, const TimerCallback& cb); 
-    std::weak_ptr<Timer> runEvery(const Duration& interval, const TimerCallback& cb); 
-    void removeTimer(const std::weak_ptr<Timer>& wk_ptr_timer);  
+    // using TimerId = std::weak_ptr<Timer>;
+    TimerId runAt(const Timestamp& time, const TimerCallback& cb);
+    TimerId runAfter(const Duration& delay, const TimerCallback& cb); 
+    TimerId runEvery(const Duration& interval, const TimerCallback& cb); 
+    void removeTimer(const TimerId& wk_ptr_timer);  
 
     // 线程局部存储持续性, 保证每个线程只有一个EventLoop实例.
     static thread_local EventLoop* t_loopInThisThread;  

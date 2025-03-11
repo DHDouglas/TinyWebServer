@@ -23,7 +23,7 @@ public:
     static Timestamp now() {
         return Timestamp(std::chrono::time_point_cast<Duration>(Clock::now()));  
     }
-    
+
     static Timestamp invalid() {
         return Timestamp(); 
     }
@@ -39,6 +39,10 @@ public:
     Duration getDurationSinceEpoch() const {
         // return std::chrono::duration_cast<Duration>(time_point_.time_since_epoch());
         return time_point_.time_since_epoch();
+    }
+
+    bool isValid() {
+        return time_point_ != TimePoint(Duration(0)); 
     }
 
     // 计算该Timestamp指定时间相较于now()的差值, 以timespec类型返回.

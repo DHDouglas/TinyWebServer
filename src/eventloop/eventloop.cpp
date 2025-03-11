@@ -8,6 +8,7 @@
 #include "channel.h"
 #include "logger.h"
 #include "epoller.h"
+#include "timer.h"
 
 using namespace std;
 
@@ -175,20 +176,37 @@ void EventLoop::removeChannelFromEpoller(Channel* channel) {
 }
 
 
-weak_ptr<Timer> EventLoop::runAt(const Timestamp& time, const TimerCallback& cb) {
+// weak_ptr<Timer> EventLoop::runAt(const Timestamp& time, const TimerCallback& cb) {
+//     return timer_manager_->addTimer(cb, time, Duration(0)); 
+// }
+
+// weak_ptr<Timer> EventLoop::runAfter(const Duration& delay, const TimerCallback& cb) {
+//     auto now = Timestamp::now(); 
+//     return runAt(now + delay, cb);
+// }
+
+// weak_ptr<Timer> EventLoop::runEvery(const Duration& interval, const TimerCallback& cb) {
+//     return timer_manager_->addTimer(cb, Timestamp::now() + interval, interval); 
+// }
+
+// void EventLoop::removeTimer(const weak_ptr<Timer>& wk_ptr_timer) {
+//     timer_manager_->removeTimer(wk_ptr_timer); 
+// }
+
+TimerId EventLoop::runAt(const Timestamp& time, const TimerCallback& cb) {
     return timer_manager_->addTimer(cb, time, Duration(0)); 
 }
 
-weak_ptr<Timer> EventLoop::runAfter(const Duration& delay, const TimerCallback& cb) {
+TimerId EventLoop::runAfter(const Duration& delay, const TimerCallback& cb) {
     auto now = Timestamp::now(); 
     return runAt(now + delay, cb);
 }
 
-weak_ptr<Timer> EventLoop::runEvery(const Duration& interval, const TimerCallback& cb) {
+TimerId EventLoop::runEvery(const Duration& interval, const TimerCallback& cb) {
     return timer_manager_->addTimer(cb, Timestamp::now() + interval, interval); 
 }
 
-void EventLoop::removeTimer(const weak_ptr<Timer>& wk_ptr_timer) {
+void EventLoop::removeTimer(const TimerId& wk_ptr_timer) {
     timer_manager_->removeTimer(wk_ptr_timer); 
 }
 
