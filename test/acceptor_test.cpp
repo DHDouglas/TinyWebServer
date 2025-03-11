@@ -1,6 +1,5 @@
 #include <iostream>
 #include <netinet/in.h>
-#include <unistd.h>
 
 #include "eventloop.h"
 #include "acceptor.h"

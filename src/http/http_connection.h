@@ -9,7 +9,7 @@
 #include "http_message.h"
 #include "http_parser.h"
 
-class HttpConnection: enable_shared_from_this<HttpConnection> {
+class HttpConnection {
 public:
     using ParseResult = HttpParser::ParseResult; 
 
@@ -17,7 +17,6 @@ public:
                    std::string root_path_, 
                    Duration timeout_duration);
 
-    ~HttpConnection();
     // 处理&解析HTTP请求报文
     void handleMessage(Buffer* buf);
 
@@ -53,6 +52,5 @@ private:
     Duration timeout_duration_;
     std::string root_path_; 
     std::weak_ptr<TcpConnection> tcp_conn_wkptr; 
-    // std::weak_ptr<Timer> timer_wkptr_; 
-    TimerId timer_wkptr_;
+    std::weak_ptr<Timer> timer_wkptr_; 
 };
